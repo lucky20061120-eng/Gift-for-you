@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mixy-GIFT</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #f4f4f4; /* Light background */
+            text-align: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .progress-container {
+            width: 100%;
+            background-color: #eee;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 25px;
+            background-color: #4CAF50; /* Green bar */
+            width: 0%;
+            transition: width 0.1s;
+        }
+        .start-button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #007bff; /* Blue button */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .start-button:hover {
+            background-color: #0056b3;
+        }
+        #ghost-gif {
+            max-width: 100%;
+            height: auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mixy-GIFT</h1>
+        <p id="message">Preparing your surprise...</p>
+        
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="percentage">0%</p>
+        
+        <button id="start-button" class="start-button" style="display: none;">Start</button>
+        <img id="ghost-gif" src="https://i.supaimg.com/6eb37934-f609-4659-9f8a-fde25505f790.gif" alt="Ghost" style="display: none;">
+    </div>
+
+    <script>
+        const progressBar = document.getElementById('progress-bar');
+        const percentageText = document.getElementById('percentage');
+        const message = document.getElementById('message');
+        const startButton = document.getElementById('start-button');
+        const ghostGif = document.getElementById('ghost-gif');
+        let width = 0;
+        
+        // Simulates the loading process
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                // On complete: Update text, hide percentage, show button/image
+                message.textContent = 'Your surprise is ready!';
+                percentageText.style.display = 'none';
+                startButton.style.display = 'block';
+                ghostGif.style.display = 'block';
+            } else {
+                width++;
+                progressBar.style.width = width + '%';
+                percentageText.textContent = width + '%';
+            }
+        }, 30); // '30' is the speed in milliseconds (smaller number is faster)
+        
+        // **Optional:** Add a destination link to the button
+        startButton.addEventListener('click', () => {
+             // Change this to the actual URL you want the user to go to
+             // window.location.href = 'https://www.google.com'; 
+             alert('The surprise is here!'); // Placeholder alert
+        });
+    </script>
+</body>
+</html>
